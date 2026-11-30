@@ -1437,3 +1437,158 @@ a:hover {
     height: 360px;
   }
 }
+
+/* páginas de texto (políticas, legales): una columna de lectura */
+
+.doc {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 4rem;
+  background-color: var(--bg-deep);
+  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(75rem 32.5rem at 50% -5%, #123056 0%, rgb(18 48 86 / 0%) 62%),
+    linear-gradient(180deg, #06112c 0%, #0b1d3a 100%);
+}
+
+.doc-wrap {
+  max-width: 46rem;
+}
+
+.doc h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.doc h2 {
+  margin: 2.75rem 0 1rem;
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.doc-meta {
+  margin-bottom: 2.25rem;
+  font-size: 14px;
+  color: var(--text-faint);
+}
+
+/* solo párrafos sin clase: .eyebrow-pill y .doc-meta conservan su estilo */
+.doc p:not([class]),
+.doc li {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-copy);
+}
+
+.doc p:not([class]) {
+  margin: 0 0 1rem;
+}
+
+.doc ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.doc li + li {
+  margin-top: 0.5rem;
+}
+
+.doc strong {
+  color: var(--text);
+}
+
+.doc-wrap a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  overflow-wrap: anywhere;
+}
+
+.doc .site-footer {
+  margin-top: 4rem;
+}
+
+.doc-table {
+  width: 100%;
+  margin: 0.5rem 0 1.5rem;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.doc-table th,
+.doc-table td {
+  padding: 0.75rem 0.875rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.doc-table thead th {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--label-sky-alt);
+  border-bottom-color: rgb(127 182 224 / 35%);
+}
+
+.doc-table tbody th {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.doc-table td {
+  color: var(--text-copy);
+}
+
+/* en celular cada fila es una tarjeta: tres columnas de texto largo no entran */
+@media (width < 40em) {
+  .doc-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .doc-table,
+  .doc-table tbody,
+  .doc-table tr,
+  .doc-table th,
+  .doc-table td {
+    display: block;
+  }
+
+  .doc-table tr {
+    margin-bottom: 1rem;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background: var(--card-bg);
+  }
+
+  .doc-table th,
+  .doc-table td {
+    padding: 0.625rem 1rem;
+    border-bottom: none;
+  }
+
+  .doc-table tbody th {
+    padding-top: 0.875rem;
+    font-size: 16px;
+  }
+
+  .doc-table td:last-child {
+    padding-bottom: 0.875rem;
+  }
+
+  .doc-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--label-sky-alt);
+  }
+}
