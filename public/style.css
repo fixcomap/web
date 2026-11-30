@@ -1592,3 +1592,9 @@ a:hover {
     color: var(--label-sky-alt);
   }
 }
+
+/* UnaMás: rojo de la marca de la app (no es el rojo de fixcomap) */
+
+.title-unamas {
+  color: #e8361f;
+}
